@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Lists installed Steam games with their App IDs
 
@@ -225,3 +225,4 @@ if ($games.Count -eq 0) {
 }
 
 Write-Host ""
+
