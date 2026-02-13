@@ -1,0 +1,30 @@
+# Benchmark results and logs
+benchmark_results/
+*.log
+
+# PowerShell temporary files
+*.ps1~
+*.psm1~
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Output and cache directories
+out/
+output/
+cache/
+
+# Steam config files (may contain personal paths)
+steam_config.json
+local_config.ps1

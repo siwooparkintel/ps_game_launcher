@@ -60,8 +60,8 @@ param(
     [Parameter(Mandatory=$false, HelpMessage="Kill process after timeout")]
     [switch]$KillAfterTimeout,
     
-    [Parameter(Mandatory=$false, HelpMessage="Verbose output")]
-    [switch]$Verbose
+    [Parameter(Mandatory=$false, HelpMessage="Show detailed output")]
+    [switch]$DetailedOutput
 )
 
 # Script configuration
@@ -235,7 +235,7 @@ function Wait-ForGameProcess {
         }
         
         if ($recentProcesses) {
-            if ($Verbose) {
+            if ($DetailedOutput) {
                 Write-Log "Found $($recentProcesses.Count) recent processes with windows" "INFO"
             }
             # Return the first one (might need refinement for specific games)

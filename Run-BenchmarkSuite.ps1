@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Example batch benchmark runner using the Steam Game Launcher
 
@@ -32,9 +32,9 @@ if (-not (Test-Path $sessionDir)) {
     New-Item -Path $sessionDir -ItemType Directory -Force | Out-Null
 }
 
-Write-Host "`n╔════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "║   Automated Benchmark Suite Runner    ║" -ForegroundColor Cyan
-Write-Host "╚════════════════════════════════════════╝`n" -ForegroundColor Cyan
+Write-Host "`nΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù" -ForegroundColor Cyan
+Write-Host "Γòæ   Automated Benchmark Suite Runner    Γòæ" -ForegroundColor Cyan
+Write-Host "ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥`n" -ForegroundColor Cyan
 
 # Define benchmark configurations
 $benchmarks = @(
@@ -86,9 +86,9 @@ for ($i = 0; $i -lt $benchmarks.Count; $i++) {
     $bench = $benchmarks[$i]
     $benchNum = $i + 1
     
-    Write-Host "────────────────────────────────────────" -ForegroundColor DarkGray
+    Write-Host "ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ" -ForegroundColor DarkGray
     Write-Host "Benchmark $benchNum of $($benchmarks.Count): $($bench.Description)" -ForegroundColor Green
-    Write-Host "────────────────────────────────────────" -ForegroundColor DarkGray
+    Write-Host "ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ" -ForegroundColor DarkGray
     
     $logPath = Join-Path $sessionDir "$($bench.Name).log"
     $startTime = Get-Date
@@ -118,7 +118,7 @@ for ($i = 0; $i -lt $benchmarks.Count; $i++) {
             EndTime = $endTime
         }
         
-        Write-Host "`n✓ Benchmark completed in $([math]::Round($duration, 1)) seconds`n" -ForegroundColor Green
+        Write-Host "`nΓ£ô Benchmark completed in $([math]::Round($duration, 1)) seconds`n" -ForegroundColor Green
         
     } catch {
         $endTime = Get-Date
@@ -135,7 +135,7 @@ for ($i = 0; $i -lt $benchmarks.Count; $i++) {
             EndTime = $endTime
         }
         
-        Write-Host "`n✗ Benchmark failed: $($_.Exception.Message)`n" -ForegroundColor Red
+        Write-Host "`nΓ£ù Benchmark failed: $($_.Exception.Message)`n" -ForegroundColor Red
     }
     
     $results += [PSCustomObject]$result
@@ -148,9 +148,9 @@ for ($i = 0; $i -lt $benchmarks.Count; $i++) {
 }
 
 # Generate summary report
-Write-Host "`n╔════════════════════════════════════════╗" -ForegroundColor Cyan
-Write-Host "║          Benchmark Summary             ║" -ForegroundColor Cyan
-Write-Host "╚════════════════════════════════════════╝`n" -ForegroundColor Cyan
+Write-Host "`nΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù" -ForegroundColor Cyan
+Write-Host "Γòæ          Benchmark Summary             Γòæ" -ForegroundColor Cyan
+Write-Host "ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥`n" -ForegroundColor Cyan
 
 $results | Format-Table -Property Name, Status, Duration -AutoSize
 
@@ -195,9 +195,9 @@ Write-Host "`nTotal execution time: $([math]::Round($totalDuration / 60, 1)) min
 # Check for failures
 $failures = $results.Where({$_.Status -eq 'Failed'})
 if ($failures.Count -gt 0) {
-    Write-Host "`n⚠ Warning: $($failures.Count) benchmark(s) failed" -ForegroundColor Red
+    Write-Host "`nΓÜá Warning: $($failures.Count) benchmark(s) failed" -ForegroundColor Red
     exit 1
 } else {
-    Write-Host "`n✓ All benchmarks completed successfully!" -ForegroundColor Green
+    Write-Host "`nΓ£ô All benchmarks completed successfully!" -ForegroundColor Green
     exit 0
 }
